@@ -1,0 +1,155 @@
+{
+	"info": {
+		"_postman_id": "b3e0a16b-67be-4395-9270-4966779fdf85",
+		"name": "Fuel-Optimized Route Planner API",
+		"description": "Postman collection for testing the Fuel-Optimized Route Planner API.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Optimize Route (New York to Miami)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"start\": \"New York, NY\",\n  \"destination\": \"Miami, FL\"\n}"
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/v1/routes/optimize/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"v1",
+						"routes",
+						"optimize",
+						""
+					]
+				},
+				"description": "Calculates the fuel-optimized route between New York, NY and Miami, FL, identifying the cheapest fuel stops along the route."
+			},
+			"response": [
+				{
+					"name": "Success Response Example",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"start\": \"New York, NY\",\n  \"destination\": \"Miami, FL\"\n}"
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/v1/routes/optimize/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"v1",
+								"routes",
+								"optimize",
+								""
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n  \"start\": \"New York, NY\",\n  \"destination\": \"Miami, FL\",\n  \"distance_miles\": 1280.4,\n  \"estimated_drive_time_hours\": 21.3,\n  \"vehicle_range_miles\": 500,\n  \"mpg\": 10,\n  \"total_gallons_needed\": 128.0,\n  \"estimated_total_fuel_cost\": 412.53,\n  \"fuel_stops\": [\n    {\n      \"station_name\": \"Pilot Travel Center\",\n      \"city\": \"Richmond\",\n      \"state\": \"VA\",\n      \"price_per_gallon\": 2.95,\n      \"gallons_purchased\": 42.0,\n      \"estimated_cost\": 123.90,\n      \"distance_into_trip\": 420.0\n    }\n  ],\n  \"route_polyline\": \"_p~iF~ps|U_ulHs...\",\n  \"route_coordinates\": [\n    [40.7128, -74.0060],\n    [25.7617, -80.1918]\n  ]\n}"
+				}
+			]
+		},
+		{
+			"name": "Optimize Route (Short Trip - No Stops)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"start\": \"New York, NY\",\n  \"destination\": \"Philadelphia, PA\"\n}"
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/v1/routes/optimize/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"v1",
+						"routes",
+						"optimize",
+						""
+					]
+				},
+				"description": "Calculates the route for a short trip (New York to Philadelphia). Since distance is less than 450 miles, no fuel stops are required."
+			},
+			"response": []
+		},
+		{
+			"name": "Get OpenAPI Schema",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/schema/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"schema",
+						""
+					]
+				},
+				"description": "Fetches the raw OpenAPI 3.0 schema in JSON format."
+			},
+			"response": []
+		}
+	]
+}
